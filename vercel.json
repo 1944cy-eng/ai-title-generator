@@ -1,0 +1,15 @@
+{
+  "functions": {
+    "api/generate.js": {
+      "memory": 256,
+      "maxDuration": 30
+    },
+    "api/lemon-squeezy.js": {
+      "memory": 128,
+      "maxDuration": 10
+    }
+  },
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

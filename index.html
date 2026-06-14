@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Viral Title Generator · AI标题生成器</title>
+    <meta name="description" content="用AI生成小红书、B站、抖音、知乎的爆款标题，提升内容曝光率。每天免费5次。">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+</head>
+<body>
+
+    <!-- ============ HEADER ============ -->
+    <header class="header" id="header">
+        <div class="container">
+            <a href="/" class="logo">
+                <div class="logo-icon">✨</div>
+                <span>TitleGen</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav" id="nav">
+                <a href="#" class="active" data-en="Generator" data-zh="标题生成">标题生成</a>
+                <a href="#pricing" data-en="Pricing" data-zh="定价">定价</a>
+                <a href="#about" data-en="About" data-zh="关于">关于</a>
+                <button class="lang-toggle" id="langToggle">
+                    <span class="flag">🌏</span>
+                    <span id="langLabel">EN</span>
+                </button>
+                <a href="#pricing" class="btn-primary" data-en="Upgrade Pro" data-zh="升级Pro">升级Pro</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============ TOAST ============ -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ============ LOADING OVERLAY ============ -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p data-en="Generating your viral titles..." data-zh="正在生成爆款标题...">正在生成爆款标题...</p>
+    </div>
+
+    <!-- ============ PAGE: GENERATOR ============ -->
+    <section class="page active" id="page-generator">
+        <div class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="dot"></span>
+                        <span data-en="Powered by DeepSeek AI" data-zh="由 DeepSeek AI 驱动">由 DeepSeek AI 驱动</span>
+                    </div>
+
+                    <h1>
+                        <span data-en="Create Viral Titles with" data-zh="用AI生成">用AI生成</span>
+                        <br>
+                        <span class="highlight" data-en="AI Title Generator" data-zh="爆款标题">爆款标题</span>
+                    </h1>
+
+                    <p data-en="Generate attention-grabbing, click-worthy titles for Xiaohongshu, Bilibili, Douyin, and Zhihu. Boost your content engagement with AI-powered creativity."
+                       data-zh="为小红书、B站、抖音、知乎生成吸睛爆款标题。用AI创意提升你的内容曝光率和点击率。">
+                        为小红书、B站、抖音、知乎生成吸睛爆款标题。用AI创意提升你的内容曝光率和点击率。
+                    </p>
+
+                    <!-- Generator Card -->
+                    <div class="generator-card">
+                        <h2 data-en="Generate Your Titles" data-zh="生成标题">生成标题</h2>
+                        <p class="subtitle" data-en="Select a platform and describe your content topic"
+                           data-zh="选择平台，描述你的内容主题，AI即刻生成10个爆款标题">
+                            选择平台，描述你的内容主题，AI即刻生成10个爆款标题
+                        </p>
+
+                        <!-- Platform -->
+                        <div class="form-group">
+                            <label data-en="Choose Platform <span class='required'>*</span>"
+                                   data-zh='选择平台 <span class="required">*</span>'>
+                                选择平台 <span class="required">*</span>
+                            </label>
+                            <div class="platform-selector" id="platformSelector">
+                                <button class="platform-btn active" data-platform="xiaohongshu">
+                                    <span class="platform-icon">📕</span>
+                                    <span class="platform-name">小红书</span>
+                                </button>
+                                <button class="platform-btn" data-platform="bilibili">
+                                    <span class="platform-icon">📺</span>
+                                    <span class="platform-name">B站</span>
+                                </button>
+                                <button class="platform-btn" data-platform="douyin">
+                                    <span class="platform-icon">🎵</span>
+                                    <span class="platform-name">抖音</span>
+                                </button>
+                                <button class="platform-btn" data-platform="zhihu">
+                                    <span class="platform-icon">💡</span>
+                                    <span class="platform-name">知乎</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Keywords -->
+                        <div class="form-group">
+                            <label data-en="Describe Your Topic <span class='required'>*</span>"
+                                   data-zh='描述你的内容主题 <span class="required">*</span>'>
+                                描述你的内容主题 <span class="required">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">✏️</span>
+                                <input type="text" id="keywordInput"
+                                    placeholder='例如：AI绘画教程、减脂餐食谱、Python入门...'
+                                    data-en-placeholder="e.g., AI art tutorial, healthy recipes, Python guide..."
+                                    data-zh-placeholder="例如：AI绘画教程、减脂餐食谱、Python入门...">
+                            </div>
+                        </div>
+
+                        <!-- Tone -->
+                        <div class="form-group">
+                            <label data-en="Title Tone" data-zh="标题风格">标题风格</label>
+                            <div class="tone-selector" id="toneSelector">
+                                <button class="tone-btn active" data-tone="normal">
+                                    <span data-en="Default" data-zh="通用">通用</span>
+                                </button>
+                                <button class="tone-btn" data-tone="urgent">
+                                    <span data-en="Urgent" data-zh="紧迫">紧迫</span>
+                                </button>
+                                <button class="tone-btn" data-tone="curious">
+                                    <span data-en="Curious" data-zh="好奇">好奇</span>
+                                </button>
+                                <button class="tone-btn" data-tone="authority">
+                                    <span data-en="Authority" data-zh="权威">权威</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Generate Button -->
+                        <button class="btn-generate" id="generateBtn">
+                            <span data-en="🎯 Generate 10 Viral Titles" data-zh="🎯 生成10个爆款标题">🎯 生成10个爆款标题</span>
+                        </button>
+
+                        <!-- Daily counter -->
+                        <div class="daily-counter">
+                            <span data-en="Today's remaining:" data-zh="今日剩余：">今日剩余：</span>
+                            <span class="count" id="dailyCount">5</span>
+                            <span>/ 5</span>
+                        </div>
+
+                        <!-- API Key Config -->
+                        <div class="api-key-section" id="apiKeySection">
+                            <span class="toggle-link" id="apiKeyToggle"
+                                  data-en="🔑 Configure your own API Key (optional)"
+                                  data-zh="🔑 配置自己的API Key（可选）">
+                                🔑 配置自己的API Key（可选）
+                            </span>
+                            <div class="api-key-input-group" id="apiKeyInputGroup" style="display:none;">
+                                <input type="password" id="apiKeyInput"
+                                    placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                                    data-en-placeholder="Enter your DeepSeek API key..."
+                                    data-zh-placeholder="输入你的DeepSeek API Key...">
+                                <button class="btn-sm" id="saveApiKeyBtn"
+                                        data-en="Save" data-zh="保存">保存</button>
+                                <button class="btn-sm" id="clearApiKeyBtn"
+                                        style="background:#999;"
+                                        data-en="Clear" data-zh="清除">清除</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results -->
+                    <div class="results-section" id="resultsSection">
+                        <div class="results-header">
+                            <h3 data-en="✨ Your Viral Titles" data-zh="✨ 爆款标题已就绪">✨ 爆款标题已就绪</h3>
+                            <div class="results-actions">
+                                <button class="btn-outline" id="copyAllBtn"
+                                        data-en="📋 Copy All" data-zh="📋 全部复制">📋 全部复制</button>
+                                <button class="btn-outline" id="regenerateBtn"
+                                        data-en="🔄 Regenerate" data-zh="🔄 重新生成">🔄 重新生成</button>
+                            </div>
+                        </div>
+                        <div class="title-list" id="titleList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <h2 data-en="Why TitleGen?" data-zh="为什么选择TitleGen？">为什么选择TitleGen？</h2>
+                <p class="section-subtitle" data-en="Powered by AI, crafted for creators"
+                   data-zh="AI驱动，为创作者而生">AI驱动，为创作者而生</p>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🚀</div>
+                        <h3 data-en="10x Your Reach" data-zh="10倍曝光">10倍曝光</h3>
+                        <p data-en="Great titles get 10x more clicks. Our AI knows what works on each platform."
+                           data-zh="好标题提升10倍点击率。AI了解每个平台的爆款规律。">
+                            好标题提升10倍点击率。AI了解每个平台的爆款规律。
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3 data-en="Platform Optimized" data-zh="平台定向优化">平台定向优化</h3>
+                        <p data-en="Titles tailored for Xiaohongshu, Bilibili, Douyin, and Zhihu styles."
+                           data-zh="针对小红书、B站、抖音、知乎分别优化标题风格。">
+                            针对小红书、B站、抖音、知乎分别优化标题风格。
+                        </p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3 data-en="Generate in Seconds" data-zh="秒级生成">秒级生成</h3>
+                        <p data-en="10 viral-worthy titles in under 10 seconds. Powered by DeepSeek AI."
+                           data-zh="10秒内生成10个爆款标题。基于DeepSeek AI驱动。">
+                            10秒内生成10个爆款标题。基于DeepSeek AI驱动。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- ============ PAGE: PRICING ============ -->
+    <section class="page" id="page-pricing">
+        <div class="pricing-page">
+            <div class="container">
+                <div class="pricing-header">
+                    <h1 data-en="Simple, Transparent Pricing" data-zh="简单透明的定价">简单透明的定价</h1>
+                    <p data-en="Choose the plan that fits your content creation needs."
+                       data-zh="选择适合你内容创作需求的方案。">选择适合你内容创作需求的方案。</p>
+                </div>
+
+                <!-- Monthly/Yearly Toggle -->
+                <div class="pricing-toggle">
+                    <span class="active" id="monthlyLabel"
+                          data-en="Monthly" data-zh="月付">月付</span>
+                    <div class="toggle-switch" id="billingToggle">
+                        <div class="toggle-knob"></div>
+                    </div>
+                    <span id="yearlyLabel"
+                          data-en="Yearly" data-zh="年付">年付</span>
+                </div>
+
+                <div class="pricing-grid">
+                    <!-- Free -->
+                    <div class="pricing-card">
+                        <div class="plan-name" data-en="Free" data-zh="免费版">免费版</div>
+                        <div class="plan-price">
+                            <span class="price">¥0</span>
+                            <span class="period" data-en="/forever" data-zh="/永久">/永久</span>
+                        </div>
+                        <ul class="plan-features">
+                            <li><span class="check">✓</span> <span data-en="5 generations/day" data-zh="每天5次生成">每天5次生成</span></li>
+                            <li><span class="check">✓</span> <span data-en="All 4 platforms" data-zh="支持4大平台">支持4大平台</span></li>
+                            <li><span class="check">✓</span> <span data-en="4 title tones" data-zh="4种标题风格">4种标题风格</span></li>
+                            <li><span class="cross">✗</span> <span data-en="Exclusive templates" data-zh="独家模板库">独家模板库</span></li>
+                            <li><span class="cross">✗</span> <span data-en="Batch generation" data-zh="批量生成">批量生成</span></li>
+                        </ul>
+                        <button class="btn-pricing" data-en="Get Started" data-zh="开始使用">开始使用</button>
+                    </div>
+
+                    <!-- Pro (Popular) -->
+                    <div class="pricing-card popular">
+                        <div class="popular-badge" data-en="🔥 MOST POPULAR" data-zh="🔥 最受欢迎">🔥 最受欢迎</div>
+                        <div class="plan-name" data-en="Pro" data-zh="专业版">专业版</div>
+                        <div class="plan-price">
+                            <span class="price" id="proPrice">¥19.9</span>
+                            <span class="period" id="proPeriod" data-en="/month" data-zh="/月">/月</span>
+                            <span class="original-price" id="proOriginal" style="display:none;">¥238.8</span>
+                        </div>
+                        <ul class="plan-features">
+                            <li><span class="check">✓</span> <span data-en="Unlimited generations" data-zh="无限生成">无限生成</span></li>
+                            <li><span class="check">✓</span> <span data-en="All 4 platforms" data-zh="支持4大平台">支持4大平台</span></li>
+                            <li><span class="check">✓</span> <span data-en="4 title tones" data-zh="4种标题风格">4种标题风格</span></li>
+                            <li><span class="check">✓</span> <span data-en="Exclusive viral templates" data-zh="独家爆款模板库">独家爆款模板库</span></li>
+                            <li><span class="cross">✗</span> <span data-en="Batch generation" data-zh="批量生成">批量生成</span></li>
+                        </ul>
+                        <button class="btn-pricing primary" id="proPricingBtn" data-en="Subscribe Now" data-zh="立即订阅">立即订阅</button>
+                    </div>
+
+                    <!-- Business -->
+                    <div class="pricing-card">
+                        <div class="plan-name" data-en="Business" data-zh="企业版">企业版</div>
+                        <div class="plan-price">
+                            <span class="price">¥49.9</span>
+                            <span class="period" data-en="/month" data-zh="/月">/月</span>
+                        </div>
+                        <ul class="plan-features">
+                            <li><span class="check">✓</span> <span data-en="Unlimited generations" data-zh="无限生成">无限生成</span></li>
+                            <li><span class="check">✓</span> <span data-en="All 4 platforms" data-zh="支持4大平台">支持4大平台</span></li>
+                            <li><span class="check">✓</span> <span data-en="4 title tones" data-zh="4种标题风格">4种标题风格</span></li>
+                            <li><span class="check">✓</span> <span data-en="Exclusive viral templates" data-zh="独家爆款模板库">独家爆款模板库</span></li>
+                            <li><span class="check">✓</span> <span data-en="Batch generation (up to 50)" data-zh="批量生成（最多50条）">批量生成（最多50条）</span></li>
+                            <li><span class="check">✓</span> <span data-en="API access" data-zh="API接入">API接入</span></li>
+                            <li><span class="check">✓</span> <span data-en="Team collaboration" data-zh="团队协作">团队协作</span></li>
+                        </ul>
+                        <button class="btn-pricing" id="businessPricingBtn" data-en="Contact Us" data-zh="联系我们">联系我们</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PAGE: ABOUT ============ -->
+    <section class="page" id="page-about">
+        <div class="about-page">
+            <div class="container">
+                <div class="about-header">
+                    <h1 data-en="About AI Title Generator" data-zh="关于AI标题生成器">关于AI标题生成器</h1>
+                    <p data-en="Empowering creators with AI-powered title generation."
+                       data-zh="用AI赋能创作者，打造爆款内容标题。">
+                        用AI赋能创作者，打造爆款内容标题。
+                    </p>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-section">
+                        <h2 data-en="What is TitleGen?" data-zh="什么是TitleGen？">什么是TitleGen？</h2>
+                        <p data-en="TitleGen is an AI-powered title generator designed specifically for Chinese social media creators. Whether you're posting on Xiaohongshu, Bilibili, Douyin, or Zhihu, our AI understands the unique style and engagement patterns of each platform to generate titles that grab attention and drive clicks."
+                           data-zh="TitleGen 是一款专为中文社交媒体创作者设计的AI标题生成工具。无论你是在小红书、B站、抖音还是知乎发布内容，我们的AI都能理解每个平台的独特风格和传播规律，生成引人注目的爆款标题。">
+                            TitleGen 是一款专为中文社交媒体创作者设计的AI标题生成工具。无论你是在小红书、B站、抖音还是知乎发布内容，我们的AI都能理解每个平台的独特风格和传播规律，生成引人注目的爆款标题。
+                        </p>
+                    </div>
+
+                    <div class="about-section">
+                        <h2 data-en="How It Works" data-zh="如何工作">如何工作</h2>
+                        <p data-en="Simply select your target platform, describe your content topic, choose a tone, and click generate. Our AI analyzes thousands of viral title patterns and creates 10 optimized titles tailored to your content and platform in seconds."
+                           data-zh="只需选择目标平台、描述内容主题、选择风格，点击生成即可。我们的AI分析了数千个爆款标题模式，在数秒内为你生成10个量身定制的标题。">
+                            只需选择目标平台、描述内容主题、选择风格，点击生成即可。我们的AI分析了数千个爆款标题模式，在数秒内为你生成10个量身定制的标题。
+                        </p>
+                    </div>
+
+                    <div class="about-section">
+                        <h2 data-en="Why Your Title Matters" data-zh="标题为什么重要">标题为什么重要</h2>
+                        <p data-en="On social media, your title is everything. A great title can get 10x more clicks, 5x more shares, and 3x more engagement. In a sea of content, the right title is what makes people stop scrolling and start reading."
+                           data-zh="在社交媒体上，标题就是一切。一个好标题可以带来10倍的点击、5倍的分享和3倍的互动。在内容海洋中，正确的标题是让人们停下滚动、开始阅读的关键。">
+                            在社交媒体上，标题就是一切。一个好标题可以带来10倍的点击、5倍的分享和3倍的互动。在内容海洋中，正确的标题是让人们停下滚动、开始阅读的关键。
+                        </p>
+                    </div>
+
+                    <div class="about-section">
+                        <h2 data-en="Platform-Specific Optimization" data-zh="平台专属优化">平台专属优化</h2>
+                        <ul>
+                            <li><strong>小红书</strong> — <span data-en="Feminine, lifestyle-oriented, emotional resonance"
+                                data-zh="女性化、生活化、情感共鸣">女性化、生活化、情感共鸣</span></li>
+                            <li><strong>B站</strong> — <span data-en="Youthful, humorous, promise-rich"
+                                data-zh="年轻化、趣味化、有承诺感">年轻化、趣味化、有承诺感</span></li>
+                            <li><strong>抖音</strong> — <span data-en="Short, punchy, curiosity-driven"
+                                data-zh="短平快、好奇心驱动">短平快、好奇心驱动</span></li>
+                            <li><strong>知乎</strong> — <span data-en="Professional, authoritative, question-style"
+                                data-zh="专业感、权威感、问题式">专业感、权威感、问题式</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#" data-en="Generator" data-zh="标题生成">标题生成</a>
+                <a href="#pricing" data-en="Pricing" data-zh="定价">定价</a>
+                <a href="#about" data-en="About" data-zh="关于">关于</a>
+            </div>
+            <div class="footer-copy">
+                &copy; 2025 TitleGen. <span data-en="All rights reserved." data-zh="保留所有权利。">保留所有权利。</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ SCRIPTS ============ -->
+    <script src="js/api.js"></script>
+    <script src="js/payment.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
